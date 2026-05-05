@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Matches – Bloom{% endblock %}
+{% block content %}
+<div class="matches-page">
+  <h1>Matches</h1>
+
+  {% if matches %}
+  <div class="match-list">
+    {% for match in matches %}
+    {% set other = match.other_user(current_user.id) %}
+    <a href="{{ url_for('chat', match_id=match.id) }}" class="match-item">
+      {% if other.photo and other.photo != 'default.jpg' %}
+        <img class="match-avatar" src="{{ url_for('uploaded_file', filename=other.photo) }}" alt="{{ other.name }}"/>
+      {% else %}
+        <div class="match-avatar" style="background:#eee;display:flex;align-items:center;justify-content:center;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+      {% endif %}
+      <div class="match-info">
+        <div class="match-name">{{ other.name }}</div>
+        <div class="match-sub">{{ other.age }} · {{ other.location or 'Somewhere' }}</div>
+      </div>
+      <svg class="match-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <div class="empty-state">
+    <h2>No matches yet</h2>
+    <p>Keep swiping — your first match is close!</p>
+    <a href="{{ url_for('discover') }}" class="btn btn-primary">Discover people</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

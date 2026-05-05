@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ user.name }} – Bloom{% endblock %}
+{% block content %}
+<div class="view-profile-page">
+  {% if user.photo and user.photo != 'default.jpg' %}
+    <img class="profile-big-img" src="{{ url_for('uploaded_file', filename=user.photo) }}" alt="{{ user.name }}"/>
+  {% else %}
+    <div class="profile-big-img" style="background:#f0f0f0;display:flex;align-items:center;justify-content:center;">
+      <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </div>
+  {% endif %}
+
+  <div class="profile-big-name">{{ user.name }}, {{ user.age }}</div>
+  <div class="profile-big-meta">
+    {{ user.gender | capitalize }}
+    {% if user.location %} · {{ user.location }}{% endif %}
+  </div>
+
+  {% if user.bio %}
+  <div class="profile-big-bio">{{ user.bio }}</div>
+  {% endif %}
+
+  {% if match %}
+  <div style="margin-top:2rem;">
+    <a href="{{ url_for('chat', match_id=match.id) }}" class="btn btn-primary">Send a message</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

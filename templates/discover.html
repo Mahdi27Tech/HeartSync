@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Discover – Bloom{% endblock %}
+{% block content %}
+<div class="discover-page">
+
+  {% if candidates %}
+  <div class="card-stack" id="card-stack">
+    {% for user in candidates %}
+    <div class="swipe-card" data-id="{{ user.id }}" data-index="{{ loop.index0 }}">
+      {% if user.photo and user.photo != 'default.jpg' %}
+        <img src="{{ url_for('uploaded_file', filename=user.photo) }}" alt="{{ user.name }}" draggable="false"/>
+      {% else %}
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#f0f0f0,#ddd);display:flex;align-items:center;justify-content:center;">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+      {% endif %}
+      <div class="swipe-label like">LIKE</div>
+      <div class="swipe-label nope">NOPE</div>
+      <div class="card-info">
+        <a href="{{ url_for('view_profile', user_id=user.id) }}" style="color:white">
+          <div class="card-name">{{ user.name }}, {{ user.age }}</div>
+        </a>
+        <div class="card-meta">
+          {{ user.gender | capitalize }}{% if user.location %} · {{ user.location }}{% endif %}
+        </div>
+        {% if user.bio %}<div class="card-bio">{{ user.bio }}</div>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="swipe-actions">
+    <button class="swipe-btn pass" id="btn-pass" title="Pass">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <button class="swipe-btn like" id="btn-like" title="Like">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+  </div>
+
+  {% else %}
+  <div class="empty-state">
+    <h2>All caught up! 🌸</h2>
+    <p>You've seen everyone nearby.<br/>Check back later for new people.</p>
+    <a href="{{ url_for('matches') }}" class="btn btn-primary">View my matches</a>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Match popup -->
+<div class="match-popup" id="match-popup">
+  <div class="match-card">
+    <h2>It's a Match! 🌸</h2>
+    <p id="match-msg">You and <strong id="match-name"></strong> liked each other.</p>
+    <a href="#" id="match-chat-btn" class="btn btn-primary">Send a message</a>
+    <button onclick="document.getElementById('match-popup').classList.remove('show')" class="btn btn-outline">Keep swiping</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/swipe.js') }}"></script>
+{% endblock %}

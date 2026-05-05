@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block title %}Create Account – Bloom{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-title">Create account</div>
+    <div class="auth-sub">Join Bloom and start meeting people.</div>
+
+    <form method="POST" enctype="multipart/form-data">
+      <!-- Photo -->
+      <div class="form-group">
+        <label>Profile photo</label>
+        <div class="photo-upload" id="photo-drop">
+          <img id="photo-preview" class="photo-preview" src="" alt="" style="display:none"/>
+          <div class="photo-upload-text" id="upload-text">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.6" style="margin:0 auto 0.5rem"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Click or drag to upload a photo
+          </div>
+          <input type="file" name="photo" id="photo-input" accept="image/*"/>
+        </div>
+      </div>
+
+      <!-- Name + email -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input class="input" type="text" name="name" id="name" placeholder="Your first name" required/>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input class="input" type="email" name="email" id="email" placeholder="you@email.com" required/>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input class="input" type="password" name="password" id="password" placeholder="At least 6 characters" required minlength="6"/>
+      </div>
+
+      <!-- Birthday + location -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="birthday">Birthday</label>
+          <input class="input" type="date" name="birthday" id="birthday" required/>
+        </div>
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input class="input" type="text" name="location" id="location" placeholder="City, Country"/>
+        </div>
+      </div>
+
+      <!-- Gender + preference -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="gender">I am</label>
+          <select class="input" name="gender" id="gender" required>
+            <option value="" disabled selected>Select</option>
+            <option value="man">Man</option>
+            <option value="woman">Woman</option>
+            <option value="non-binary">Non-binary</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="gender_pref">Interested in</label>
+          <select class="input" name="gender_pref" id="gender_pref" required>
+            <option value="" disabled selected>Select</option>
+            <option value="man">Men</option>
+            <option value="woman">Women</option>
+            <option value="non-binary">Non-binary</option>
+            <option value="everyone">Everyone</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Bio -->
+      <div class="form-group">
+        <label for="bio">About you</label>
+        <textarea class="input" name="bio" id="bio" placeholder="Tell people a bit about yourself — your passions, quirks, what you're looking for…" rows="5"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary form-submit">Create my account</button>
+    </form>
+
+    <div class="auth-footer">
+      Already on Bloom? <a href="{{ url_for('login') }}">Sign in</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const input = document.getElementById('photo-input');
+  const drop  = document.getElementById('photo-drop');
+  const preview = document.getElementById('photo-preview');
+  const text  = document.getElementById('upload-text');
+  drop.addEventListener('click', () => input.click());
+  input.addEventListener('change', showPreview);
+  function showPreview() {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+      text.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+</script>
+{% endblock %}

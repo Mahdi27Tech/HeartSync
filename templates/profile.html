@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}My Profile – Bloom{% endblock %}
+{% block content %}
+<div class="profile-page">
+  <div class="profile-header">
+    {% if user.photo and user.photo != 'default.jpg' %}
+      <img class="profile-avatar" src="{{ url_for('uploaded_file', filename=user.photo) }}" alt="{{ user.name }}"/>
+    {% else %}
+      <div class="profile-avatar" style="background:#eee;display:flex;align-items:center;justify-content:center;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+    {% endif %}
+    <div>
+      <div class="profile-name">{{ user.name }}</div>
+      <div class="profile-meta">{{ user.age }} years · {{ user.gender | capitalize }}{% if user.location %} · {{ user.location }}{% endif %}</div>
+    </div>
+  </div>
+
+  <div class="section-title">Edit profile</div>
+
+  <form method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+      <label>Update photo</label>
+      <div class="photo-upload" id="photo-drop">
+        <img id="photo-preview" class="photo-preview" src="" style="display:none"/>
+        <div id="upload-text" class="photo-upload-text">Click to change photo</div>
+        <input type="file" name="photo" id="photo-input" accept="image/*"/>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input class="input" type="text" name="name" id="name" value="{{ user.name }}" required/>
+      </div>
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input class="input" type="text" name="location" id="location" value="{{ user.location or '' }}" placeholder="City, Country"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="gender_pref">Interested in</label>
+      <select class="input" name="gender_pref" id="gender_pref">
+        <option value="man"       {% if user.gender_pref == 'man' %}selected{% endif %}>Men</option>
+        <option value="woman"     {% if user.gender_pref == 'woman' %}selected{% endif %}>Women</option>
+        <option value="non-binary"{% if user.gender_pref == 'non-binary' %}selected{% endif %}>Non-binary</option>
+        <option value="everyone"  {% if user.gender_pref == 'everyone' %}selected{% endif %}>Everyone</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="bio">About you</label>
+      <textarea class="input" name="bio" id="bio" rows="6" placeholder="Tell people about yourself…">{{ user.bio or '' }}</textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary form-submit">Save changes</button>
+  </form>
+</div>
+
+<script>
+  const input = document.getElementById('photo-input');
+  const drop  = document.getElementById('photo-drop');
+  const preview = document.getElementById('photo-preview');
+  const text  = document.getElementById('upload-text');
+  drop.addEventListener('click', () => input.click());
+  input.addEventListener('change', () => {
+    const file = input.files[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = e => { preview.src = e.target.result; preview.style.display='block'; text.style.display='none'; };
+    r.readAsDataURL(file);
+  });
+</script>
+{% endblock %}
